@@ -1,0 +1,41 @@
+<html lang='vi'>
+  <head>
+    <meta charset='UTF-8' />
+    <title>ĐƠN HÀNG ĐẤU NỐI CỐ ĐỊNH</title>
+    <style>
+      body { font-family: Arial, sans-serif; line-height: 1.6; color: #333;
+      background-color: #f9f9f9; padding: 20px; } .container { max-width: 600px;
+      margin: auto; background: #ffffff; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); } .title { color: #d61c1c; }
+      .footer { margin-top: 30px; font-size: 0.9em; color: #666; }
+    </style>
+  </head>
+  <body>
+    <div class='container'>
+      <h2 class='title'>ĐƠN HÀNG ĐẤU NỐI CỐ ĐỊNH </h2>
+
+      <p>Xin chào <strong>Thành Đạt</strong>,</p>
+
+      <p>
+        Bạn vừa có yêu cầu đấu nối cố định. Xin mời bạn tiếp nhận thông tin và
+        liên hệ lại trong thời gian sớm nhất.
+      </p>
+
+      <p><strong>Thông tin đăng ký:</strong></p>
+      <ul>
+        <li>Họ và Tên: <strong>{{name}}</strong></li>
+        <li>Số điện thoại: <strong>{{activationCode}}</strong></li>
+        {{#if address}}<li>Địa chỉ lắp đặt :
+            <strong>{{address}}</strong></li>{{/if}}
+      </ul>
+
+      <p>Trân trọng,</p>
+      <p><em>Đội ngũ hỗ trợ Viettel Cờ Đỏ</em></p>
+
+      <div class='footer'>
+        <hr />
+        <p>Email này được gửi tự động. Vui lòng không trả lời lại.</p>
+      </div>
+    </div>
+  </body>
+</html>

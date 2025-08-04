@@ -1,0 +1,36 @@
+import { Module } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { AuthController } from './auth.controller';
+import { UsersModule } from '@/modules/users/users.module';
+import { JwtModule } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
+import { LocalStrategy } from './passport/local.strategy';
+import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './passport/jwt.strategy';
+import { WifiModule } from '@/modules/wifi/wifi.module';
+import { MobileNetworkModule } from '@/modules/mobile-network/mobile-network.module';
+import { RegisterModule } from '@/register/register.module';
+
+@Module({
+  imports: [
+    UsersModule,
+    WifiModule,
+    MobileNetworkModule,
+    RegisterModule,
+    JwtModule.registerAsync({
+      useFactory: async (configService: ConfigService) => ({
+        global: true,
+        secret: configService.get<string>('JWT_SECRET'),
+        signOptions: {
+          expiresIn: configService.get<string>('JWT_ACCESS_TOKEN_EXPIRED'),
+        },
+      }),
+      inject: [ConfigService],
+    }),
+    PassportModule,
+  ],
+
+  controllers: [AuthController],
+  providers: [AuthService, LocalStrategy, JwtStrategy],
+})
+export class AuthModule {}
